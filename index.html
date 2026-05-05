@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Attendance Calculator — Track your attendance percentage with a clean, modern dashboard." />
+  <title>Attendance Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Font — Poppins for a clean, modern look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tesseract.js — Client-side OCR for reading attendance screenshots -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== Top Navigation Bar ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">📊</span>
+      <span class="nav-title">Student Dashboard</span>
+    </div>
+    <button class="dark-toggle" id="darkToggle" aria-label="Toggle dark mode">
+      <span class="toggle-icon" id="toggleIcon">🌙</span>
+    </button>
+  </nav>
+
+  <!-- ===== Hero Section ===== -->
+  <header class="hero" id="hero">
+    <h1>Attendance Calculator</h1>
+    <p class="hero-sub">Track your attendance percentage in one clean place.</p>
+  </header>
+
+  <!-- ===== Main Content ===== -->
+  <main class="container">
+
+    <!-- ───── Card 1: Attendance Calculator ───── -->
+    <section class="card" id="attendanceCard">
+      <div class="card-header">
+        <span class="card-icon">📋</span>
+        <h2>Attendance Calculator</h2>
+      </div>
+
+      <!-- Drag & Drop Screenshot Upload -->
+      <div class="drop-zone" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*" hidden />
+        <div class="drop-zone-prompt" id="dropPrompt">
+          <span class="drop-icon">📷</span>
+          <p class="drop-text">Drag & drop your course-wise attendance screenshot here</p>
+          <p class="drop-hint">or <span class="drop-browse" id="browseBtn">browse files</span></p>
+        </div>
+        <div class="drop-preview hidden" id="dropPreview">
+          <img id="previewImg" alt="Attendance screenshot" />
+          <button class="drop-remove" id="removeImgBtn" title="Remove image">&times;</button>
+        </div>
+        <!-- OCR Loading Overlay -->
+        <div class="drop-loading hidden" id="dropLoading">
+          <div class="spinner"></div>
+          <p class="loading-text">Reading your screenshot…</p>
+        </div>
+      </div>
+
+      <!-- OCR Result Display (shows what text was extracted) -->
+      <div class="ocr-result-box hidden" id="ocrResultBox">
+        <div class="ocr-header">
+          <span class="ocr-icon">🔍</span>
+          <span class="ocr-label">OCR Detected Text</span>
+          <button class="ocr-toggle-btn" id="ocrToggleBtn">Show OCR Text ▼</button>
+        </div>
+        <pre class="ocr-raw-text hidden" id="ocrRawText"></pre>
+      </div>
+
+      <div class="form-group">
+        <label for="totalClasses">Total Classes</label>
+        <input type="number" id="totalClasses" min="0" placeholder="e.g. 120" />
+      </div>
+
+      <div class="form-group">
+        <label for="attendedClasses">Attended Classes</label>
+        <input type="number" id="attendedClasses" min="0" placeholder="e.g. 98" />
+      </div>
+
+      <!-- Error message area -->
+      <p class="error-msg" id="attendanceError"></p>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="calcAttendanceBtn" onclick="calculateAttendance()">Calculate Attendance</button>
+        <button class="btn btn-ghost" onclick="resetAttendance()">Reset</button>
+      </div>
+
+      <!-- Result area -->
+      <div class="result-box hidden" id="attendanceResult">
+        <p class="result-percent" id="attendancePercent"></p>
+        <p class="result-status" id="attendanceStatus"></p>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="attendanceBar"></div>
+        </div>
+        <p class="result-advisory" id="attendanceAdvisory"></p>
+      </div>
+
+      <!-- Course-wise insights parsed from OCR -->
+      <section class="course-insights hidden" id="courseInsights" aria-live="polite">
+        <div class="insights-heading">
+          <div>
+            <p class="section-eyebrow">OCR Insights</p>
+            <h3>Course-wise Attendance</h3>
+          </div>
+          <span class="risk-pill" id="riskPill">0 at risk</span>
+        </div>
+
+        <div class="insights-summary" id="insightsSummary"></div>
+        <p class="insights-note" id="insightsNote"></p>
+        <div class="subject-insights" id="subjectInsights"></div>
+      </section>
+    </section>
+
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p>Made with ❤️  &nbsp;|&nbsp; © 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
